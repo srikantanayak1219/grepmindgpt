@@ -1,0 +1,4 @@
+flask
+numpy
+soundfile
+TTS==0.12.0

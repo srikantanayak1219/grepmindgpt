@@ -1,0 +1,4 @@
+apiVersion: v2
+name: grepmind-chart
+description: Helm chart for GrepMindGPT
+version: 0.1.0

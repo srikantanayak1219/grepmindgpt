@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  frontend:
+    build: ./frontend
+    ports: ['3000:80']
+    depends_on: ['backend']
+  backend:
+    build: ./backend
+    ports: ['4000:4000']
+    environment:
+      - PORT=4000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/grepmindgpt
+      - LLAMA_CPP_URL=http://llama_cpp:5000
+      - COQUI_URL=http://coqui_tts:5100/synthesize
+      - WHISPER_URL=http://whisper_stt:5200/transcribe
+    depends_on: ['postgres','llama_cpp','coqui_tts','whisper_stt']
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: grepmindgpt
+    ports: ['5432:5432']
+    volumes: ['./pgdata:/var/lib/postgresql/data']
+  llama_cpp:
+    build: ./services/llama_cpp
+    ports: ['5000:5000']
+    volumes: ['./services/llama_cpp/models:/app/models']
+  coqui_tts:
+    build: ./services/coqui_tts
+    ports: ['5100:5100']
+    environment:
+      - COQUI_MODEL=tts_models/en/ljspeech/tacotron2-DDC
+    volumes:
+      - ./services/coqui_tts/models:/root/.local/share/tts_models
+  whisper_stt:
+    build: ./services/whisper_stt
+    ports: ['5200:5200']
+    volumes:
+      - ./services/whisper_stt/models:/models

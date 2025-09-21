@@ -1,0 +1,1 @@
+Kubernetes manifests are provided. Edit images and secrets before deploying. Use PVC for model storage.
